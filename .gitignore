@@ -1,0 +1,6 @@
+# Build-Ausgabe und Benutzerdaten / build output and user data
+App/
+Release/
+Backups/
+*.log
+docs/__pycache__/
