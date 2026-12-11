@@ -81,7 +81,8 @@ jobs:
         run: |
           $n = '${{ steps.ver.outputs.num }}'
           $out = 'out/AudioSwitch'
-          Copy-Item Languages "$out/Languages" -Recurse
+          New-Item -ItemType Directory -Force "$out/Languages" | Out-Null
+          Copy-Item Languages "$out/Languages/Default" -Recurse
           Copy-Item LIESMICH-README.txt "$out/LIESMICH-README.txt"
           Copy-Item LICENSE "$out/LICENSE.txt"
           Copy-Item CHANGELOG-DE.md, CHANGELOG-EN.md $out
