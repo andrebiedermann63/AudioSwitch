@@ -216,6 +216,7 @@ namespace AudioSwitch
             main.Controls.Add(buttons);
             CancelButton = close;
             if (AcceptButton == null) AcceptButton = close;
+            FormUtil.FitTitle(this);
         }
     }
 }

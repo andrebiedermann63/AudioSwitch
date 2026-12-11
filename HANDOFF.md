@@ -1,6 +1,6 @@
 # AudioSwitch – Übergabe (HANDOFF)
 
-Stand: Version 09, 03.12.2026
+Stand: Version 10, 11.12.2026
 
 Diese Datei enthält alles, was ein neuer Chat braucht, um AudioSwitch weiterzuentwickeln. Bitte vollständig lesen.
 
@@ -59,6 +59,7 @@ Entstehung: Der Benutzer hatte FxSound (virtuelles Gerät, muss Standardgerät s
 - Windows-Farbmodus: `SystemEvents.UserPreferenceChanged` → Tray-Symbol und Vorschau neu zeichnen (beim Beenden bzw. Schliessen wieder abmelden).
 - Dialoggrösse (`DialogScale`, 1.0–3.0): `Settings.DialogFont()` = Schriftgrösse × Faktor für Einstellungs-, Info-, Update- und Wiederherstellen-Fenster sowie den Mauszeiger-Hinweis; das Menü nutzt weiter `UiFont()`.
 - Sprachen Deutsch/Englisch, weitere über eigene `.ini` in `Languages`.
+- Sprachdateien nachführen (`Lang.SyncDefaults`, beim Start vor `Lang.Load`): Mitgeliefert wird nach `Languages\Default\` (build.bat, make_release.bat, Workflow). Für jede Datei dort wird `Languages\<name>.ini` neu geschrieben: Schlüssel und Reihenfolge aus Default; der eigene Text bleibt nur, wenn er vom `[Original]`-Wert abweicht (= von Hand angepasst); `[Original]` wird auf den eingebauten Text gesetzt. Datei ohne `[Original]` (alte Version) gilt als unverändert. Geschrieben wird nur bei Änderung; Fehler landen im Log. Eigene Sprachen ohne Default-Gegenstück bleiben unberührt. `Lang.Available` listet beide Ordner, `Lang.Load` fällt auf Default zurück.
 
 ## 3. Projektstruktur
 
@@ -76,7 +77,7 @@ AudioSwitch/
   LIESMICH-README.txt  kommt in die Release-ZIP
   .gitignore, .gitattributes
   Icons/               AudioSwitch.ico (16–256), .svg, .png
-  Languages/           deutsch.ini (aus dem Code erzeugt), english.ini
+  Languages/           deutsch.ini (aus dem Code erzeugt), english.ini → im App-Ordner unter Languages\Default\
   tools/check_lang.py  Sprachschlüssel prüfen, deutsch.ini neu erzeugen
   docs/make_sheets.py  Produktblätter DE/EN (PDF), Version aus src/AppInfo.cs
   docs/assets/         icon256.png (+ optional screenshot.png)
@@ -203,6 +204,8 @@ Neben der EXE bei anderem Speicherort nur: `[Speicherort] Pfad=…`. Alle Werte 
 19. **Prüfskript für Klammern:** Zuerst Texte in Anführungszeichen entfernen, dann Kommentare – sonst gilt `https://` in einem Text als Kommentar und die Klammerbilanz stimmt scheinbar nicht.
 20. **Doppelte Namen im Konstruktor von SettingsForm:** Der Konstruktor ist lang und hat schon Variablen wie `pref`, `client`, `outer`, `work`, `screen`, `saved`. Neue lokale Variablen dort eindeutig benennen (Version 08 scheiterte an `pref`, CS0128). Vor der Auslieferung neue Namen im selben Methodenblock suchen.
 21. **Commit auf den Benutzer-PC:** Dateien, die der Chat nicht vorher gelesen hat, werden vom Übertragungswerkzeug abgelehnt. Erst lesen (stagen), vergleichen, dann mit der gelesenen Änderungszeit schreiben.
+22. **Waagrechter Rollbalken im Einstellungsfenster:** Startbreite = bevorzugte Breite + Innenabstand + senkrechter Rollbalken + `Px(24)` Reserve. Eine gemerkte `WinWidth` wird nie schmaler als diese Breite übernommen (alte INI hatte zu schmale Werte).
+23. **Abgeschnittene Fenstertitel:** kleine Fenster mit AutoSize schrumpfen auf den Inhalt. `FormUtil.FitTitle(form)` setzt eine Mindestbreite aus Titeltext (CaptionFont) + Symbol + Schliessen-Knopf.
 
 ## 7. Versionsverlauf
 
@@ -217,6 +220,7 @@ Neben der EXE bei anderem Speicherort nur: `[Speicherort] Pfad=…`. Alle Werte 
 | 07 | Farbzeile im Einstellungsfenster als eigene TableLayoutPanel-Zeile (Anchor Left = senkrecht zentriert, Margin oben/unten), Vorschau 36 px; Farbe ausgegraut bei Stil schlicht |
 | 08 | DialogScale + DialogFont, Update.cs (GitHub-API, UpdateForm, beim Start optional), CursorHint.cs, SystemEvents für hell/dunkel, Abschnitt «Tray-Symbol» nach der Geräteliste, Hinweise in Feldspalte (AddFull ab Spalte 1), System.Web.Extensions-Referenz |
 | 09 | Korrektur Build-Fehler CS0128: Variable `pref` im SettingsForm-Konstruktor in `themeChanged` umbenannt. Erste Veröffentlichung auf GitHub: Release-Automatik (`.github/workflows/release.yml`, `RELEASE-NOTES.md`), Produktblätter aktualisiert (Code unverändert) |
+| 10 | Einstellungsfenster breiter (kein waagrechter Rollbalken, zu schmale gemerkte Breite wird korrigiert); `FormUtil.FitTitle` für kleine Fenster; Sprachdateien nachführen mit `[Original]` und `Languages\Default` (`IniFile.Keys/HasSection/ToText`); Menüschrift nach Bildschirm-DPI beim Öffnen |
 
 ## 8. Offene Ideen / Backlog (nicht beauftragt, nur angeboten)
 
@@ -224,5 +228,3 @@ Neben der EXE bei anderem Speicherort nur: `[Speicherort] Pfad=…`. Alle Werte 
 - Mehrere EQ-Varianten pro Gerät (z.B. «Musik» / «Film»), per Taste umschaltbar.
 - Auch Eingabegeräte (Mikrofon) mit umschalten.
 - Screenshot des Einstellungsfensters für die Produktblätter (`docs/assets/screenshot.png`).
-- Sprachdateien nachführen mit `[Original]` (Grundanforderungen): eigene Änderungen an Sprachdateien bei Updates erhalten.
-- Menü-Schrift pro Bildschirm-DPI (Grundanforderungen «Menü passt sich der Bildschirmvergrösserung an»).

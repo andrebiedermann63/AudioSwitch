@@ -69,10 +69,28 @@ namespace AudioSwitch
             sec[key] = value ?? "";
         }
 
+        public bool HasSection(string section)
+        {
+            return data.ContainsKey(section);
+        }
+
+        /// <summary>Schlüssel eines Abschnitts in der Reihenfolge der Datei.</summary>
+        public List<string> Keys(string section)
+        {
+            Dictionary<string, string> sec;
+            return data.TryGetValue(section, out sec) ? new List<string>(sec.Keys) : new List<string>();
+        }
+
         public void Save(string path, string headerComment)
         {
             string dir = Path.GetDirectoryName(path);
             if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+            File.WriteAllText(path, ToText(headerComment), new UTF8Encoding(true));
+        }
+
+        /// <summary>Inhalt der Datei als Text (so wie Save ihn schreibt).</summary>
+        public string ToText(string headerComment)
+        {
             StringBuilder sb = new StringBuilder();
             if (!string.IsNullOrEmpty(headerComment))
             {
@@ -85,7 +103,7 @@ namespace AudioSwitch
                 foreach (KeyValuePair<string, string> kv in data[s]) sb.AppendLine(kv.Key + "=" + kv.Value);
                 sb.AppendLine();
             }
-            File.WriteAllText(path, sb.ToString(), new UTF8Encoding(true));
+            return sb.ToString();
         }
     }
 

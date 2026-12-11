@@ -150,13 +150,17 @@ namespace AudioSwitch
             // Grösse und Position
             Size pref = grid.GetPreferredSize(Size.Empty);
             int bottomH = bottom.GetPreferredSize(Size.Empty).Height;
-            Size client = new Size(pref.Width + Px(28) + SystemInformation.VerticalScrollBarWidth, pref.Height + Px(14) + bottomH);
+            // Breite mit Reserve: Innenabstand links und rechts, senkrechter Rollbalken und etwas Luft,
+            // damit nie ein waagrechter Rollbalken nötig ist
+            Size client = new Size(pref.Width + Px(28) + SystemInformation.VerticalScrollBarWidth + Px(24), pref.Height + Px(14) + bottomH);
             Size outer = SizeFromClientSize(client);
             Rectangle work = screen.WorkingArea;
             MinimumSize = new Size(Math.Min(outer.Width, work.Width) / 2, Math.Min(outer.Height, work.Height) / 3);
             if (cur.WinWidth > 0 && cur.WinHeight > 0 && IsVisibleOnAnyScreen(saved))
             {
-                Bounds = saved;
+                // Gemerkte Grösse, aber nie schmaler als der Inhalt (sonst erscheint ein waagrechter Rollbalken)
+                int w = Math.Max(saved.Width, Math.Min(outer.Width, work.Width));
+                Bounds = new Rectangle(Math.Min(saved.X, work.Right - w), saved.Y, w, saved.Height);
             }
             else
             {

@@ -429,6 +429,7 @@ namespace AudioSwitch
             ContextMenuStrip old = tray.ContextMenuStrip;
             ContextMenuStrip menu = new ContextMenuStrip();
             if (settings.FontSize > 0) menu.Font = settings.UiFont();
+            Font menuBase = menu.Font;   // Schrift bei 100 % Bildschirm-Vergrösserung des Hauptbildschirms
             Font bold = new Font(menu.Font, FontStyle.Bold);
 
             List<ToolStripMenuItem> deviceItems = new List<ToolStripMenuItem>();
@@ -484,6 +485,16 @@ namespace AudioSwitch
 
             menu.Opening += delegate
             {
+                // Schrift passend zur Vergrösserung des Bildschirms, auf dem das Menü aufgeht
+                // (Windows Forms rechnet bei Bildschirmen mit anderer Skalierung sonst mit der des Hauptbildschirms)
+                float factor = Dpi.MonitorFactor(Screen.FromPoint(Cursor.Position));
+                float size = menuBase.SizeInPoints * factor;
+                if (Math.Abs(menu.Font.SizeInPoints - size) > 0.1f)
+                {
+                    menu.Font = new Font(menuBase.FontFamily, size);
+                    bold = new Font(menu.Font, FontStyle.Bold);
+                    settingsItem.Font = bold;
+                }
                 Refresh(false);
                 auto.Checked = Autostart.IsEnabled;
                 foreach (ToolStripMenuItem it in deviceItems)

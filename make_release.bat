@@ -26,7 +26,7 @@ if errorlevel 1 (
 )
 
 rem Nur was ein Benutzer braucht / only what a user needs
-xcopy "Languages" "%OUT%\Languages\" /e /i /y /q >nul
+xcopy "Languages" "%OUT%\Languages\Default\" /e /i /y /q >nul
 copy /y "LIESMICH-README.txt" "%OUT%\LIESMICH-README.txt" >nul
 copy /y "LICENSE" "%OUT%\LICENSE.txt" >nul
 copy /y "CHANGELOG-DE.md" "%OUT%\" >nul

@@ -65,8 +65,8 @@ if not exist "App\AudioSwitch.exe" (
     exit /b 1
 )
 
-rem --- Sprachdateien in den App-Ordner kopieren (nur neuere; INI und Log bleiben unberuehrt) ---
-xcopy "Languages" "App\Languages\" /e /i /y /d /q >nul
+rem --- Mitgelieferte Sprachdateien nach App\Languages\Default; AudioSwitch gleicht sie beim Start mit den eigenen ab ---
+xcopy "Languages" "App\Languages\Default\" /e /i /y /q >nul
 
 echo.
 if defined DE (echo Fertig: App\AudioSwitch.exe wird gestartet.) else (echo Done: starting App\AudioSwitch.exe.)

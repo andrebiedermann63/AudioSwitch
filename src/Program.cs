@@ -17,8 +17,9 @@ namespace AudioSwitch
         static void Main()
         {
             Settings settings = Settings.Load();
-            Lang.Load(settings.Language);
             Log.DebugEnabled = settings.Debug;
+            Lang.SyncDefaults();
+            Lang.Load(settings.Language);
 
             bool createdNew;
             using (Mutex mutex = new Mutex(true, "Local\\AudioSwitch_SingleInstance", out createdNew))

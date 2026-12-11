@@ -1,6 +1,12 @@
 # AudioSwitch – Versionshistorie
 
-Neueste Version zuoberst. Stand: 03.12.2026
+Neueste Version zuoberst. Stand: 11.12.2026
+
+## Version 10
+- Das Einstellungsfenster ist etwas breiter, der kleine waagrechte Rollbalken ist weg. Eine früher gemerkte, zu schmale Fensterbreite wird automatisch verbreitert.
+- Die kleinen Fenster (Info, Nach neuer Version suchen, Wiederherstellen) sind mindestens so breit, dass ihr Titel ganz sichtbar ist.
+- **Sprachdateien bei Updates nachgeführt:** Neue und geänderte Texte einer neuen Version kommen jetzt auch in den vorhandenen Sprachdateien an. Texte, die du selbst angepasst hast, bleiben erhalten. Die mitgelieferten Dateien liegen neu in `Languages\Default`, die Datei merkt sich die eingebauten Texte im Abschnitt `[Original]`.
+- Das Menü beim Tray-Symbol passt seine Schrift an die Vergrösserung des Bildschirms an, auf dem es aufgeht.
 
 ## Version 09
 - Korrektur: Version 08 liess sich nicht bauen (doppelter Name im Einstellungsfenster). Inhaltlich gleich wie Version 08.

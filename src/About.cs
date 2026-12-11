@@ -6,6 +6,24 @@ using System.Windows.Forms;
 
 namespace AudioSwitch
 {
+    /// <summary>Hilfen für kleine Fenster.</summary>
+    public static class FormUtil
+    {
+        /// <summary>
+        /// Mindestbreite, damit der Fenstertitel nicht abgeschnitten wird: Titeltext + Programmsymbol + Schliessen-Knopf + Rand.
+        /// </summary>
+        public static void FitTitle(Form f)
+        {
+            try
+            {
+                int text = TextRenderer.MeasureText(f.Text, SystemFonts.CaptionFont).Width;
+                int w = text + SystemInformation.SmallIconSize.Width + SystemInformation.CaptionButtonSize.Width * 2 + 48;
+                f.MinimumSize = new Size(Math.Max(f.MinimumSize.Width, w), f.MinimumSize.Height);
+            }
+            catch { }
+        }
+    }
+
     /// <summary>Info-Fenster: Name, Version, Lizenz, GitHub-Link und die wichtigsten Pfade.</summary>
     public class AboutForm : Form
     {
@@ -116,6 +134,7 @@ namespace AudioSwitch
             t.SetColumnSpan(buttons, 2);
             AcceptButton = close;
             CancelButton = close;
+            FormUtil.FitTitle(this);
         }
 
         private static void Open(string url)
