@@ -60,8 +60,8 @@ TEXT = {
                                             "trägt die Zuordnung ein. Nach dem Umschalten ist der richtige EQ aktiv."),
             ("Symbol zeigt das Gerät", "Kopfhörer, Lautsprecher, Headset oder Monitor – schlicht oder als farbige "
                                        "Kachel mit eigener Farbe pro Gerät. Grösse einstellbar, bleibt scharf."),
-            ("Warnt bei stummen Programmen", "Windows merkt sich die Lautstärke jedes Programms pro Gerät. Steht eines "
-                                             "auf 0, meldet AudioSwitch das – ein Klick öffnet den Mixer."),
+            ("Kein virtuelles Gerät", "Der EQ hängt fest am echten Gerät. Kein Zwischengerät, das Standardgerät "
+                                      "bleiben muss und sich mit anderen Programmen in die Quere kommt."),
             ("Sofort wirksam", "Jede Einstellung gilt sofort und wird gespeichert. Schrift und Fenstergrösse "
                                "einstellbar, passt sich an jede Bildschirm-Skalierung an."),
             ("Sicherung mit einem Klick", "Einstellungen und alle EQ-Dateien sichern und wiederherstellen; vor dem "
@@ -78,7 +78,7 @@ TEXT = {
             ("Equalizer einstellen", "Menü → Equalizer bearbeiten → Gerät. Öffnet den Editor von Equalizer APO; Änderungen sind sofort hörbar."),
             ("Taste festlegen", "Einstellungen → Gerät wählen → ins Feld Tastenkombination klicken und die Tasten drücken."),
             ("Geräte ordnen", "Neu, Entfernen und die Pfeile neben der Liste. Die Reihenfolge gilt auch für «Nächstes Gerät»."),
-            ("Kein Ton?", "Erscheint die Warnung, im Lautstärkemixer das Programm für dieses Gerät wieder lauter stellen."),
+            ("Kein Ton?", "Im Windows-Lautstärkemixer prüfen, ob das Programm für dieses Gerät auf 0 steht."),
             ("Sichern", "Menü → Sicherung → Jetzt sichern. Wiederherstellen zeigt alle Sicherungen, die neueste oben."),
             ("Einstellungen öffnen", "Menü → Einstellungen, oder AudioSwitch einfach nochmals starten."),
         ],
@@ -101,7 +101,7 @@ TEXT = {
         ],
         tip_title="Tipp",
         tip="Hat ein Programm nur auf einem Gerät keinen Ton, steht es meist im Windows-Lautstärkemixer "
-            "für genau dieses Gerät auf 0. AudioSwitch meldet das von selbst.",
+            "für genau dieses Gerät auf 0. Windows merkt sich diese Lautstärke pro Gerät.",
         end_title="AudioSwitch – das richtige Gerät, der richtige Klang.",
         end_sub="Eine Taste pro Gerät, ein Equalizer pro Gerät, kein virtuelles Soundgerät dazwischen.",
         foot="AudioSwitch · Version " + VERSION + " · Audioausgabe und Equalizer für Windows",
@@ -130,8 +130,8 @@ TEXT = {
                                          "the assignment. After switching, the right EQ is active."),
             ("Icon shows the device", "Headphones, speakers, headset or monitor – plain or as a coloured tile "
                                       "with a colour per device. Size adjustable, stays sharp."),
-            ("Warns about silent programs", "Windows remembers each program’s volume per device. If one is at 0, "
-                                            "AudioSwitch tells you – one click opens the mixer."),
+            ("No virtual device", "The EQ is tied to the real device. No in-between device that has to stay the "
+                                  "default and gets in the way of other programs."),
             ("Effective immediately", "Every setting applies at once and is saved. Font and window size "
                                       "adjustable, adapts to any display scaling."),
             ("One-click backup", "Back up and restore the settings and all EQ files; before restoring, the current "
@@ -148,7 +148,7 @@ TEXT = {
             ("Adjust the equalizer", "Menu → Edit equalizer → device. Opens the Equalizer APO editor; changes are audible at once."),
             ("Set a hotkey", "Settings → choose the device → click into the Hotkey field and press the keys."),
             ("Arrange devices", "New, Remove and the arrows next to the list. The order also applies to “Next device”."),
-            ("No sound?", "When the warning appears, turn the program up again in the volume mixer for this device."),
+            ("No sound?", "Check in the Windows volume mixer whether the program is at 0 for this device."),
             ("Back up", "Menu → Backup → Back up now. Restore lists all backups, newest first."),
             ("Open settings", "Menu → Settings, or simply start AudioSwitch again."),
         ],
@@ -171,7 +171,7 @@ TEXT = {
         ],
         tip_title="Tip",
         tip="If a program has no sound on only one device, it is usually set to 0 in the Windows volume mixer "
-            "for exactly that device. AudioSwitch reports this by itself.",
+            "for exactly that device. Windows remembers this volume per device.",
         end_title="AudioSwitch – the right device, the right sound.",
         end_sub="One key per device, one equalizer per device, no virtual sound device in between.",
         foot="AudioSwitch · Version " + VERSION + " · Audio output and equalizer for Windows",

@@ -39,7 +39,7 @@ namespace AudioSwitch
         private ListBox lstProfiles;
         private TextBox txtName, txtEqFile, txtApoDir, txtIni;
         private HotkeyBox hkBox, hkNext;
-        private CheckBox chkUseEq, chkManageApo, chkComm, chkPopup, chkAutostart, chkWarnMuted;
+        private CheckBox chkUseEq, chkManageApo, chkComm, chkPopup, chkAutostart;
         private TextBox txtBackup;
         private Label lblApoStatus, lblStatus;
         private Button btnEdit;
@@ -403,8 +403,6 @@ namespace AudioSwitch
             chkComm.CheckedChanged += delegate { if (!loading) { cur.SetCommunications = chkComm.Checked; ScheduleApply(); } };
             chkPopup = AddCheck(Lang.T("ShowPopup", "Kurze Meldung beim Umschalten"), cur.ShowPopup);
             chkPopup.CheckedChanged += delegate { if (!loading) { cur.ShowPopup = chkPopup.Checked; ScheduleApply(); } };
-            chkWarnMuted = AddCheck(Lang.T("WarnMuted", "Warnen, wenn ein Programm auf dem aktiven Gerät stumm ist oder auf 0 steht"), cur.WarnMuted);
-            chkWarnMuted.CheckedChanged += delegate { if (!loading) { cur.WarnMuted = chkWarnMuted.Checked; ScheduleApply(); } };
             chkAutostart = AddCheck(Lang.T("MenuAutostart", "Mit Windows starten (Autostart)"), Autostart.IsEnabled);
             chkAutostart.CheckedChanged += delegate { if (!loading) SetAutostart(chkAutostart.Checked); };
             chkUpdateStart = AddCheck(Lang.T("UpdateOnStart", "Beim Start auf neue Version prüfen (GitHub)"), cur.UpdateOnStart);

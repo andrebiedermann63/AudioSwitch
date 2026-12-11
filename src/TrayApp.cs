@@ -40,10 +40,6 @@ namespace AudioSwitch
         private bool hotkeysSuspended;
         private string currentId = null;
         private Action balloonClick;
-        private int pollCount;
-        /// <summary>Schon gemeldete stumme Programme ("GeräteId|ProzessId"), damit jedes nur einmal gemeldet wird.</summary>
-        private readonly HashSet<string> warnedMuted = new HashSet<string>();
-        private readonly Dictionary<int, string> appNames = new Dictionary<int, string>();
 
         /// <summary>Nummer der Tastenkombination "Nächstes Gerät" (die Geräte haben 0, 1, 2 …).</summary>
         private const int NextHotkeyId = 1000;
@@ -87,8 +83,6 @@ namespace AudioSwitch
             pollTimer.Tick += delegate
             {
                 Refresh(false);
-                // alle 3 Sekunden: stumme Programme auf dem aktiven Gerät suchen
-                if (++pollCount % 2 == 0) CheckMutedApps();
             };
             pollTimer.Start();
 
@@ -178,84 +172,6 @@ namespace AudioSwitch
         {
             balloonClick = onClick;
             tray.ShowBalloonTip(timeout, title, text, icon);
-        }
-
-        // ---------- Stumme Programme ----------
-
-        /// <summary>
-        /// Meldet laufende Programme, die auf dem aktiven Gerät stumm geschaltet sind oder auf Lautstärke 0 stehen
-        /// (Windows merkt sich die Lautstärke jedes Programms pro Gerät). Jedes Programm wird nur einmal gemeldet,
-        /// erst wenn es wieder lauter war und erneut auf 0 geht, kommt die Meldung nochmals.
-        /// </summary>
-        private void CheckMutedApps()
-        {
-            if (!settings.WarnMuted || string.IsNullOrEmpty(currentId)) return;
-            Log.CurrentOp = "Stumme Programme prüfen";
-            try
-            {
-                List<AppVolume> apps = AudioDevices.GetAppVolumes(currentId);
-                HashSet<string> stillMuted = new HashSet<string>();
-                foreach (AppVolume a in apps)
-                {
-                    string key = currentId + "|" + a.ProcessId;
-                    bool silent = a.Muted || a.Volume < 0.01f;
-                    if (!silent) continue;
-                    stillMuted.Add(key);
-                    if (warnedMuted.Contains(key)) continue;
-                    string app = AppName(a.ProcessId);
-                    if (app == null) continue; // Programm läuft nicht mehr
-                    warnedMuted.Add(key);
-                    int idx = IndexOf(currentId);
-                    string dev = idx >= 0 ? settings.Profiles[idx].Name : AudioDevices.GetName(currentId);
-                    string text = a.Muted
-                        ? Lang.F("MutedWarn", "{0} ist auf «{1}» stumm geschaltet.", app, dev)
-                        : Lang.F("ZeroWarn", "{0} steht auf «{1}» auf Lautstärke 0.", app, dev);
-                    Log.Info("Warnung: " + app + " (PID " + a.ProcessId + ") auf " + dev + (a.Muted ? " stumm" : " Lautstärke 0"));
-                    BalloonWithClick(10000, Lang.T("MutedTitle", "AudioSwitch: Programm ohne Ton"),
-                        text + "\n" + Lang.T("MutedClick", "Klicken öffnet den Lautstärkemixer."), ToolTipIcon.Warning,
-                        delegate { OpenVolumeMixer(); });
-                }
-                // Wieder hörbare Programme vergessen, damit ein erneutes Stummschalten wieder gemeldet wird
-                warnedMuted.RemoveWhere(delegate(string k) { return k.StartsWith(currentId + "|") && !stillMuted.Contains(k); });
-            }
-            catch (Exception ex)
-            {
-                Log.Debug("Stumme Programme prüfen: " + ex.Message);
-            }
-            finally { Log.CurrentOp = ""; }
-        }
-
-        /// <summary>Anzeigename eines Programms (Dateibeschreibung, sonst Prozessname). null, wenn es nicht mehr läuft.</summary>
-        private string AppName(int pid)
-        {
-            string n;
-            try
-            {
-                using (Process p = Process.GetProcessById(pid))
-                {
-                    if (appNames.TryGetValue(pid, out n)) return n;
-                    n = null;
-                    try { n = p.MainModule.FileVersionInfo.FileDescription; } catch { }
-                    if (string.IsNullOrWhiteSpace(n)) n = p.ProcessName;
-                    appNames[pid] = n;
-                    return n;
-                }
-            }
-            catch
-            {
-                appNames.Remove(pid);
-                return null;
-            }
-        }
-
-        private void OpenVolumeMixer()
-        {
-            try { Process.Start("ms-settings:apps-volume"); }
-            catch (Exception ex)
-            {
-                Log.Error("Lautstärkemixer öffnen", ex);
-                try { Process.Start("sndvol.exe"); } catch { }
-            }
         }
 
         // ---------- Umschalten ----------

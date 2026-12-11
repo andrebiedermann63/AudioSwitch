@@ -2,6 +2,21 @@
 
 Neueste Version zuoberst. Stand: 11.12.2026
 
+## Version 15
+- Die **Warnung bei stummen Programmen** ist entfernt. Windows gibt die Lautstärke fremder Programme nicht auf jedem PC heraus, so dass sie nie zuverlässig funktionieren konnte. Die Einstellung dazu ist weg; ein alter Eintrag in der INI stört nicht.
+
+## Version 14
+- Dritter Anlauf für die **Warnung bei stummen Programmen**: Windows gibt die normale Lautstärke-Abfrage für fremde Programme auf diesem PC nicht heraus. AudioSwitch liest jetzt ersatzweise die Lautstärke der einzelnen Kanäle. Auf diesem Weg erkennt es «Lautstärke 0», aber nicht «stummgeschaltet».
+
+## Version 13
+- Zweiter Anlauf (wirkungslos) für die **Warnung bei stummen Programmen**: Version 12 konnte die Lautstärke der Programme immer noch nicht lesen. AudioSwitch fragt sie jetzt auf anderem Weg direkt bei Windows ab.
+
+## Version 12
+- Korrektur (wirkungslos, siehe Version 13): Die **Warnung bei stummen Programmen** hat nie ausgelöst. AudioSwitch konnte die Lautstärke der einzelnen Programme nicht lesen. Jetzt fragt es sie so ab, wie Windows es verlangt, und die Warnung erscheint, wenn ein Programm im Lautstärkemixer auf 0 steht oder stummgeschaltet ist.
+
+## Version 11
+- Fehlersuche Warnung bei stummen Programmen: Mit `Debug=1` in der INI schreibt AudioSwitch ins Log, welche Programme es auf dem aktiven Gerät findet und wie laut sie stehen. Fehler bei dieser Prüfung kommen jetzt immer ins Log (je Fehler einmal).
+
 ## Version 10
 - Das Einstellungsfenster ist etwas breiter, der kleine waagrechte Rollbalken ist weg. Eine früher gemerkte, zu schmale Fensterbreite wird automatisch verbreitert.
 - Die kleinen Fenster (Info, Nach neuer Version suchen, Wiederherstellen) sind mindestens so breit, dass ihr Titel ganz sichtbar ist.

@@ -57,8 +57,6 @@ namespace AudioSwitch
         public string LeftClick = "next";
         /// <summary>Tastenkombination "Nächstes Gerät" (wie Linksklick auf das Symbol). Leer = keine.</summary>
         public string NextHotkey = "";
-        /// <summary>Warnen, wenn ein laufendes Programm auf dem aktiven Gerät stumm ist oder auf 0 steht.</summary>
-        public bool WarnMuted = true;
         /// <summary>Ordner für Sicherungen (darf %Variablen% oder relativ zur EXE sein).</summary>
         public string BackupDir = "Backups";
         /// <summary>Die Gerätezuordnung in die config.txt von Equalizer APO schreiben.</summary>
@@ -195,7 +193,6 @@ namespace AudioSwitch
             s.ShowPopup = ini.GetBool("Verhalten", "Meldung", s.ShowPopup);
             s.LeftClick = ini.Get("Verhalten", "Linksklick", s.LeftClick);
             s.NextHotkey = ini.Get("Verhalten", "TasteNaechstes", s.NextHotkey);
-            s.WarnMuted = ini.GetBool("Verhalten", "WarnungStumm", s.WarnMuted);
             s.BackupDir = ini.Get("Sicherung", "Ordner", s.BackupDir);
             s.ManageApo = ini.GetBool("EqualizerAPO", "Verwalten", s.ManageApo);
             s.ApoConfigDir = ini.Get("EqualizerAPO", "ConfigOrdner", s.ApoConfigDir);
@@ -237,7 +234,6 @@ namespace AudioSwitch
             ini.Set("Verhalten", "Meldung", ShowPopup ? "1" : "0");
             ini.Set("Verhalten", "Linksklick", LeftClick);
             ini.Set("Verhalten", "TasteNaechstes", NextHotkey);
-            ini.Set("Verhalten", "WarnungStumm", WarnMuted ? "1" : "0");
             ini.Set("Sicherung", "Ordner", BackupDir);
             ini.Set("EqualizerAPO", "Verwalten", ManageApo ? "1" : "0");
             ini.Set("EqualizerAPO", "ConfigOrdner", ApoConfigDir);

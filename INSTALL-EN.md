@@ -32,7 +32,7 @@ Right-click → **Check for a new version…** (also in the About window). Audio
 
 ## Without Equalizer APO
 
-AudioSwitch also works without Equalizer APO, as a pure switcher with fixed hotkeys, silence warning and backup. In the settings, under *Equalizer APO*, untick “Write device assignment to config.txt” and untick “Use its own equalizer” for every device. If you leave them ticked, AudioSwitch tells you once that Equalizer APO is missing.
+AudioSwitch also works without Equalizer APO, as a pure switcher with fixed hotkeys and backup. In the settings, under *Equalizer APO*, untick “Write device assignment to config.txt” and untick “Use its own equalizer” for every device. If you leave them ticked, AudioSwitch tells you once that Equalizer APO is missing.
 
 ## Tray icon
 
@@ -84,11 +84,11 @@ Everything outside the block stays unchanged. Note: if there is already an EQ ab
 
 If you prefer to maintain config.txt yourself, turn off “Write device assignment to config.txt” in the settings. AudioSwitch only writes the file when the block really changes.
 
-## Program without sound (warning)
+## Program without sound
 
 Windows remembers the volume of **each program separately for each device** (Windows volume mixer). If, say, Visual Pinball is at 0 on the digital output, it stays silent there although the Windows test sound and all other programs play. On another device the same program can be at normal volume.
 
-That is why AudioSwitch checks every few seconds whether a running program is muted or at 0 on the active device and then shows a notification. Clicking it opens the volume mixer. Each program is reported only once; only after it was louder again and drops to 0 again does the notification come back. Turn it off: Settings → Behaviour.
+Fix: right-click the speaker icon in the taskbar → “Open volume mixer” and, under “Apps”, turn the program up again while the affected device is active. (Versions 04 to 14 had an automatic warning for this; it was removed because Windows does not hand out other programs’ volume on every PC.)
 
 ## Backup
 

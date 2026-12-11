@@ -19,7 +19,6 @@ AudioSwitch is a small tray tool for Windows 11. One hotkey per device, e.g. **C
 - **One equalizer per device** via Equalizer APO. AudioSwitch creates a neutral EQ file per device and opens it in the Equalizer APO editor. Its entries in `config.txt` live in a marked block; everything else stays untouched.
 - **Tray icon shows the active device** (headphones, speakers, headset, monitor), plain or as a coloured tile with a colour per device. Icon size is adjustable, so it stays sharp when tray icons are enlarged (e.g. with Windhawk).
 - **Works without Equalizer APO too** – then simply as a hotkey switcher.
-- **Warning for silent programs:** Windows remembers each program’s volume per device. If a running program is muted or at 0 on the active device, AudioSwitch tells you – one click opens the volume mixer.
 - **Settings take effect immediately** and are saved automatically. The window remembers size and position and adapts to monitors with different scaling.
 - **Backups** of settings and EQ files, restore with one click (the current state is backed up first).
 - **Portable:** one folder, settings in an INI file whose location you can choose. Autostart on request.
@@ -49,7 +48,6 @@ AudioSwitch ist ein kleines Tray-Programm für Windows 11. Eine Tastenkombinatio
 - **Ein Equalizer pro Gerät** über Equalizer APO. AudioSwitch legt pro Gerät eine neutrale EQ-Datei an und öffnet sie im Editor von Equalizer APO. Seine Einträge in der `config.txt` stehen in einem markierten Block, alles andere bleibt unverändert.
 - **Tray-Symbol zeigt das aktive Gerät** (Kopfhörer, Lautsprecher, Headset, Monitor), schlicht oder als farbige Kachel mit eigener Farbe pro Gerät. Die Symbolgrösse ist einstellbar, damit es scharf bleibt, wenn die Tray-Symbole vergrössert werden (z. B. mit Windhawk).
 - **Geht auch ohne Equalizer APO** – dann einfach als Umschalter per Taste.
-- **Warnung bei stummen Programmen:** Windows merkt sich die Lautstärke jedes Programms pro Gerät. Ist ein laufendes Programm auf dem aktiven Gerät stumm oder auf 0, meldet AudioSwitch das – ein Klick öffnet den Lautstärkemixer.
 - **Einstellungen wirken sofort** und werden automatisch gespeichert. Das Fenster merkt sich Grösse und Position und passt sich an Bildschirme mit anderer Skalierung an.
 - **Sicherungen** von Einstellungen und EQ-Dateien, Wiederherstellen mit einem Klick (der jetzige Stand wird vorher gesichert).
 - **Portabel:** ein Ordner, Einstellungen in einer INI-Datei mit wählbarem Speicherort. Autostart auf Wunsch.

@@ -2,6 +2,21 @@
 
 Newest version first. As of 11.12.2026
 
+## Version 15
+- The **warning for silent programs** has been removed. Windows does not hand out the volume of other programs on every PC, so it could never work reliably. Its setting is gone; an old entry in the INI does no harm.
+
+## Version 14
+- Third attempt at the **warning for silent programs**: on this PC, Windows does not hand out the normal volume query for other programs. AudioSwitch now reads the volume of the individual channels instead. This way it detects “volume 0”, but not “muted”.
+
+## Version 13
+- Second attempt (no effect) at the **warning for silent programs**: version 12 still could not read the programs' volume. AudioSwitch now queries it from Windows directly in a different way.
+
+## Version 12
+- Fix (had no effect, see version 13): the **warning for silent programs** never triggered. AudioSwitch could not read the volume of individual programs. It now queries them the way Windows requires, and the warning appears when a program is at 0 or muted in the volume mixer.
+
+## Version 11
+- Troubleshooting the warning for silent programs: with `Debug=1` in the INI, AudioSwitch logs which programs it finds on the active device and their volume. Errors during this check are now always logged (once per error).
+
 ## Version 10
 - The settings window is a little wider, so the small horizontal scrollbar is gone. A previously saved window width that is too narrow is widened automatically.
 - The small windows (About, Check for new version, Restore) are at least wide enough to show their whole title.

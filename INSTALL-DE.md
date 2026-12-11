@@ -32,7 +32,7 @@ Rechtsklick → **Nach neuer Version suchen…** (auch im Info-Fenster). AudioSw
 
 ## Ohne Equalizer APO
 
-AudioSwitch funktioniert auch ohne Equalizer APO, als reiner Umschalter mit festen Tasten, Stumm-Warnung und Sicherung. Dann in den Einstellungen unter *Equalizer APO* das Häkchen «Gerätezuordnung in die config.txt schreiben» entfernen und bei jedem Gerät «Eigenen Equalizer verwenden» abwählen. Lässt du die Häkchen, weist AudioSwitch einmal darauf hin, dass Equalizer APO fehlt.
+AudioSwitch funktioniert auch ohne Equalizer APO, als reiner Umschalter mit festen Tasten und Sicherung. Dann in den Einstellungen unter *Equalizer APO* das Häkchen «Gerätezuordnung in die config.txt schreiben» entfernen und bei jedem Gerät «Eigenen Equalizer verwenden» abwählen. Lässt du die Häkchen, weist AudioSwitch einmal darauf hin, dass Equalizer APO fehlt.
 
 ## Tray-Symbol
 
@@ -84,11 +84,11 @@ Alles ausserhalb des Blocks bleibt unverändert. Achtung: Steht oberhalb schon e
 
 Wer die config.txt lieber selbst pflegt, schaltet in den Einstellungen «Gerätezuordnung in die config.txt schreiben» aus. AudioSwitch schreibt die Datei nur, wenn sich am Block wirklich etwas ändert.
 
-## Programm ohne Ton (Warnung)
+## Programm ohne Ton
 
 Windows merkt sich die Lautstärke **jedes Programms getrennt für jedes Gerät** (Windows-Lautstärkemixer). Steht z.B. Visual Pinball auf der digitalen Ausgabe auf 0, bleibt es dort stumm, obwohl der Windows-Testton und alle anderen Programme tönen. Auf einem anderen Gerät kann dasselbe Programm normal laut sein.
 
-AudioSwitch prüft deshalb alle paar Sekunden, ob ein laufendes Programm auf dem aktiven Gerät stumm geschaltet ist oder auf 0 steht, und zeigt dann eine Meldung. Ein Klick darauf öffnet den Lautstärkemixer. Jedes Programm wird nur einmal gemeldet; erst wenn es wieder lauter war und erneut auf 0 geht, kommt die Meldung nochmals. Ausschalten: Einstellungen → Verhalten.
+Abhilfe: Rechtsklick auf das Lautsprechersymbol in der Taskleiste → «Lautstärkemixer öffnen» und unter «Apps» das Programm wieder lauter stellen, solange das betroffene Gerät aktiv ist. (Eine automatische Warnung gab es in den Versionen 04 bis 14; sie wurde entfernt, weil Windows die Lautstärke fremder Programme nicht auf jedem PC herausgibt.)
 
 ## Sicherung
 

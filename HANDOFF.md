@@ -1,6 +1,6 @@
 # AudioSwitch – Übergabe (HANDOFF)
 
-Stand: Version 10, 11.12.2026
+Stand: Version 15, 11.12.2026
 
 Diese Datei enthält alles, was ein neuer Chat braucht, um AudioSwitch weiterzuentwickeln. Bitte vollständig lesen.
 
@@ -34,9 +34,8 @@ Entstehung: Der Benutzer hatte FxSound (virtuelles Gerät, muss Standardgerät s
 - Symbolgrösse einstellbar (0 = Windows-Standard, 24/32/48/64). Grund: Benutzer vergrössert die Tray-Symbole mit Windhawk (`Width/Height=30`) und nutzt 48 px.
 - Standardgerät wird alle 1,5 s abgefragt, damit das Symbol auch bei Umschalten über Windows stimmt.
 
-**Warnung bei stummen Programmen**
-- Alle 3 s: Audio-Sessions des aktiven Geräts (`IAudioSessionManager2`), Programme stumm oder Lautstärke < 1 % → Balloon, Klick öffnet `ms-settings:apps-volume`. Pro Gerät+Prozess nur einmal; erst wenn wieder hörbar und erneut stumm, wieder. Systemklänge übersprungen. Abschaltbar.
-- Anlass: Visual Pinball war beim Benutzer nur auf einem Gerät im Windows-Mixer auf 0 (Windows speichert die App-Lautstärke pro Gerät).
+**Warnung bei stummen Programmen – in Version 15 entfernt**
+- Gab es von v04 bis v14 (Audio-Sessions des aktiven Geräts alle 3 s). Hat beim Benutzer nie ausgelöst: Windows gibt ISimpleAudioVolume für fremde Sitzungen dort nicht heraus (E_NOINTERFACE, siehe Stolperstein 24), IChannelAudioVolume zeigt den Mixer-Regler nicht. Weil es keinen sicheren Weg für alle PCs gibt, auf Wunsch des Benutzers ganz entfernt (Einstellung, Code, Texte). Ein alter Eintrag `WarnungStumm` in der INI wird einfach ignoriert.
 
 **Einstellungsfenster**
 - Nicht modal, **Live-Übernahme**: jede Änderung wird nach 500 ms Ruhe übernommen (Tray, Hotkeys, INI, config.txt). Nur «Schliessen». Statuszeile unten zeigt Probleme (doppelte Tasten/Geräte, belegte Tasten, Schreibfehler).
@@ -44,7 +43,7 @@ Entstehung: Der Benutzer hatte FxSound (virtuelles Gerät, muss Standardgerät s
 - DPI pro Bildschirm: Manifest `PerMonitorV2`. Das Fenster rechnet die Schrift selbst mit dem Faktor Bildschirm-DPI / System-DPI hoch und baut sich bei `WM_DPICHANGED` neu auf (beim Verschieben erst nach dem Loslassen).
 - Sprache oder Schriftgrösse geändert → Fenster wird neu aufgebaut (`ReopenSettings`).
 - Während ein Tastenfeld den Fokus hat, sind die globalen Hotkeys abgemeldet (sonst fängt Windows die Kombination ab).
-- Abschnitte: Geräte, Equalizer APO, Verhalten (Linksklick, Taste «Nächstes Gerät», Kommunikationsgerät, Meldung, Stumm-Warnung, Autostart), Sprache und Darstellung (Sprache, Schriftgrösse, Symbolgrösse), Einstellungsdatei, Sicherung.
+- Abschnitte: Geräte, Equalizer APO, Verhalten (Linksklick, Taste «Nächstes Gerät», Kommunikationsgerät, Meldung, Autostart), Sprache und Darstellung (Sprache, Schriftgrösse, Symbolgrösse), Einstellungsdatei, Sicherung.
 - Beim ersten Start (keine Geräte): alle aktiven Geräte vorschlagen, Name und Symbol erraten.
 
 **Weitere Grundfunktionen**
@@ -86,7 +85,7 @@ AudioSwitch/
     AssemblyInfo.cs    Versionsangaben der EXE (aus AppInfo)
     app.manifest       asInvoker, Windows 10/11, PerMonitorV2 (Version darin bleibt fix 1.0.0.0)
     Program.cs         Start, Mutex, zweiter Start, Fehler-Handler, Watchdog
-    TrayApp.cs         Tray, Menü, Umschalten, Hotkeys, Stumm-Warnung, Sicherung, ISettingsHost
+    TrayApp.cs         Tray, Menü, Umschalten, Hotkeys, Sicherung, ISettingsHost
     SettingsForm.cs    Einstellungsfenster (Live), Dpi-Hilfsklasse
     Settings.cs        Profile + Settings, INI lesen/schreiben
     IniFile.cs         einfache INI-Klasse (von MailCheck)
@@ -120,7 +119,6 @@ AuchKommunikation=1        ; auch Rolle Communications setzen
 Meldung=1                  ; Balloon beim Umschalten
 Linksklick=next            ; next | menu
 TasteNaechstes=            ; z.B. Ctrl+Alt+N
-WarnungStumm=1
 
 [Update]
 BeimStart=0                ; beim Start still auf neue Version prüfen
@@ -191,7 +189,7 @@ Neben der EXE bei anderem Speicherort nur: `[Speicherort] Pfad=…`. Alle Werte 
 6. **IPolicyConfig** ist undokumentiert; nur `SetDefaultEndpoint` wird benutzt, die übrigen Methoden stehen nur für die Reihenfolge der vtable. Strings als `LPWStr`, nicht BSTR.
 7. **PROPVARIANT** auf 64 Bit: `ushort vt` + 3×`ushort` + 2×`IntPtr` (24 Byte). Kein `Pack=4`.
 8. **Audio-Sessions:** `GetSession` als `object` holen und dann auf `IAudioSessionControl2` bzw. `ISimpleAudioVolume` casten (QueryInterface). `Process.HasExited` wirft bei erhöhten Prozessen „Zugriff verweigert“ – nicht benutzen; `GetProcessById` wirft, wenn der Prozess weg ist.
-9. **Visual Pinball (DirectSound)** öffnet das Standardgerät beim Start; Umschalten während es läuft wirkt erst nach Neustart von VPX. Kein Ton nur auf einem Gerät = meist App-Lautstärke 0 im Windows-Mixer für genau dieses Gerät (→ Stumm-Warnung).
+9. **Visual Pinball (DirectSound)** öffnet das Standardgerät beim Start; Umschalten während es läuft wirkt erst nach Neustart von VPX. Kein Ton nur auf einem Gerät = meist App-Lautstärke 0 im Windows-Mixer für genau dieses Gerät (im Mixer lauter stellen; die automatische Warnung dafür wurde in v15 entfernt).
 10. **Batch-Dateien:** müssen CRLF haben (`.gitattributes`: `*.bat eol=crlf`). Innerhalb von `if (…)`-Blöcken keine runden Klammern in `echo`-Texten.
 11. **config.txt von Equalizer APO** liegt unter `C:\Program Files`. Equalizer APO gibt den Ordner normalerweise für Benutzer frei; sonst einmal als Administrator. Die Markierungszeilen des Blocks sind feste Texte (nicht übersetzen!), sonst findet AudioSwitch seinen Block nicht mehr.
 12. **EQ-Dateinamen** nur mit einfachen Zeichen (Umlaute werden umgeschrieben), damit `Include:` sicher funktioniert.
@@ -206,6 +204,7 @@ Neben der EXE bei anderem Speicherort nur: `[Speicherort] Pfad=…`. Alle Werte 
 21. **Commit auf den Benutzer-PC:** Dateien, die der Chat nicht vorher gelesen hat, werden vom Übertragungswerkzeug abgelehnt. Erst lesen (stagen), vergleichen, dann mit der gelesenen Änderungszeit schreiben.
 22. **Waagrechter Rollbalken im Einstellungsfenster:** Startbreite = bevorzugte Breite + Innenabstand + senkrechter Rollbalken + `Px(24)` Reserve. Eine gemerkte `WinWidth` wird nie schmaler als diese Breite übernommen (alte INI hatte zu schmale Werte).
 23. **Abgeschnittene Fenstertitel:** kleine Fenster mit AutoSize schrumpfen auf den Inhalt. `FormUtil.FitTitle(form)` setzt eine Mindestbreite aus Titeltext (CaptionFont) + Symbol + Schliessen-Knopf.
+24. **ISimpleAudioVolume der fremden Audio-Sitzungen:** `ctlObj as ISimpleAudioVolume` über die .NET-Hülle (RCW) lieferte immer null, auch in einem MTA-Thread (v12), IAudioSessionControl2 ging. Ab v13 Roh-Zeiger aus `GetSession`, `Marshal.QueryInterface` auf genau diesem Zeiger und Aufruf über die Methodentabelle. v13 zeigte: auch die direkte QI liefert E_NOINTERFACE – Windows gibt die Schnittstelle bei fremden Sitzungen hier nicht heraus. Ab v14 Ersatz über IChannelAudioVolume (ohne Stumm-Status). Fiel seit v04 nicht auf, weil `catch {}`/`continue` nichts loggten – Diagnose bei Debug=1 bleibt drin.
 
 ## 7. Versionsverlauf
 
@@ -221,10 +220,14 @@ Neben der EXE bei anderem Speicherort nur: `[Speicherort] Pfad=…`. Alle Werte 
 | 08 | DialogScale + DialogFont, Update.cs (GitHub-API, UpdateForm, beim Start optional), CursorHint.cs, SystemEvents für hell/dunkel, Abschnitt «Tray-Symbol» nach der Geräteliste, Hinweise in Feldspalte (AddFull ab Spalte 1), System.Web.Extensions-Referenz |
 | 09 | Korrektur Build-Fehler CS0128: Variable `pref` im SettingsForm-Konstruktor in `themeChanged` umbenannt. Erste Veröffentlichung auf GitHub: Release-Automatik (`.github/workflows/release.yml`, `RELEASE-NOTES.md`), Produktblätter aktualisiert (Code unverändert) |
 | 10 | Einstellungsfenster breiter (kein waagrechter Rollbalken, zu schmale gemerkte Breite wird korrigiert); `FormUtil.FitTitle` für kleine Fenster; Sprachdateien nachführen mit `[Original]` und `Languages\Default` (`IniFile.Keys/HasSection/ToText`); Menüschrift nach Bildschirm-DPI beim Öffnen |
+| 11 | Diagnose Stumm-Warnung: `AudioDevices.LastSessionDiag` (HRESULTs, je Sitzung PID/Status/System/Lautstärke/stumm), bei Debug=1 ins Log wenn geändert; Fehler in `CheckMutedApps` immer ins Log (je Meldung einmal). Anlass: Benutzer stellte Firefox im Mixer auf 0, keine Warnung und keine Logzeile. Log zeigte: alle Sitzungen «Schnittstelle fehlt Volume» |
+| 12 | Korrektur Stumm-Warnung: `GetAppVolumes` läuft in eigenem MTA-Thread mit eigenem Enumerator (Join 2 s); Vermutung STA-Proxy – **half nicht**, Log weiterhin «Schnittstelle fehlt Volume» |
+| 13 | `IAudioSessionEnumerator.GetSession` liefert `IntPtr`; ISimpleAudioVolume per `Marshal.QueryInterface` direkt auf dem IAudioSessionControl-Zeiger, Aufruf über Methodentabelle (`SimpleVolume.Get`, Slots 4 und 6); HRESULT der QI kommt ins Diagnose-Log. MTA-Thread bleibt |
+| 14 | v13-Log: `Marshal.QueryInterface` für ISimpleAudioVolume = 0x80004002 (E_NOINTERFACE) bei allen 5 Sitzungen. Ersatzweg IChannelAudioVolume (IID 1C158861-B533-4B30-B1CF-E853E51C59B8, Slots 3 GetChannelCount, 5 GetChannelVolume), höchster Kanal = Lautstärke; Stumm ist so nicht lesbar. Diagnose zeigt «Simple»/«Kanal» bzw. beide QI-Codes |
+| 15 | v14-Log: Kanal-Lautstärke bleibt 100 %, auch wenn der Mixer-Regler auf 0 steht (eigener Regler). Stumm-Warnung komplett entfernt: `CheckMutedApps`, `AppName`, `OpenVolumeMixer`, `Settings.WarnMuted`, Häkchen, `AudioDevices.GetAppVolumes`/`AppVolume`/`SimpleVolume`, Session-Schnittstellen, Sprachschlüssel. Docs und Produktblätter angepasst |
 
 ## 8. Offene Ideen / Backlog (nicht beauftragt, nur angeboten)
 
-- Ausnahmeliste für die Stumm-Warnung (Programme, die absichtlich stumm sind).
 - Mehrere EQ-Varianten pro Gerät (z.B. «Musik» / «Film»), per Taste umschaltbar.
 - Auch Eingabegeräte (Mikrofon) mit umschalten.
 - Screenshot des Einstellungsfensters für die Produktblätter (`docs/assets/screenshot.png`).

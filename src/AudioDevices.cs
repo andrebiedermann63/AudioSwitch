@@ -27,17 +27,6 @@ namespace AudioSwitch
         }
     }
 
-    /// <summary>Lautstärke eines Programms auf einem Gerät (wie im Windows-Lautstärkemixer).</summary>
-    public class AppVolume
-    {
-        public int ProcessId;
-        /// <summary>0.0 bis 1.0</summary>
-        public float Volume;
-        public bool Muted;
-        /// <summary>Gibt gerade Ton aus.</summary>
-        public bool Active;
-    }
-
     /// <summary>
     /// Zugriff auf die Wiedergabegeräte über die Windows-Core-Audio-Schnittstelle.
     /// Das Standardgerät wird über IPolicyConfig gesetzt. Diese Schnittstelle ist nicht offiziell dokumentiert,
@@ -145,64 +134,6 @@ namespace AudioSwitch
             finally { Marshal.ReleaseComObject(pc); }
         }
 
-        /// <summary>
-        /// Lautstärke und Stummschaltung aller Programme, die gerade auf diesem Gerät Ton ausgeben oder ausgeben könnten
-        /// (laufende Programme mit offener Sitzung). Die Systemklänge werden übersprungen.
-        /// </summary>
-        public static List<AppVolume> GetAppVolumes(string deviceId)
-        {
-            List<AppVolume> list = new List<AppVolume>();
-            if (string.IsNullOrEmpty(deviceId)) return list;
-            IMMDevice dev;
-            if (Enumerator.GetDevice(deviceId, out dev) != 0 || dev == null) return list;
-            object mgrObj = null;
-            IAudioSessionEnumerator sessions = null;
-            try
-            {
-                Guid iid = typeof(IAudioSessionManager2).GUID;
-                if (dev.Activate(ref iid, 23 /* CLSCTX_ALL */, IntPtr.Zero, out mgrObj) != 0 || mgrObj == null) return list;
-                IAudioSessionManager2 mgr = (IAudioSessionManager2)mgrObj;
-                if (mgr.GetSessionEnumerator(out sessions) != 0 || sessions == null) return list;
-                int count;
-                sessions.GetCount(out count);
-                for (int i = 0; i < count; i++)
-                {
-                    object ctlObj;
-                    if (sessions.GetSession(i, out ctlObj) != 0 || ctlObj == null) continue;
-                    try
-                    {
-                        IAudioSessionControl2 ctl = ctlObj as IAudioSessionControl2;
-                        ISimpleAudioVolume vol = ctlObj as ISimpleAudioVolume;
-                        if (ctl == null || vol == null) continue;
-                        int state;
-                        ctl.GetState(out state);
-                        if (state == 2 /* abgelaufen */) continue;
-                        if (ctl.IsSystemSoundsSession() == 0) continue;
-                        uint pid;
-                        ctl.GetProcessId(out pid);
-                        if (pid == 0) continue;
-                        AppVolume a = new AppVolume();
-                        a.ProcessId = (int)pid;
-                        vol.GetMasterVolume(out a.Volume);
-                        bool muted;
-                        vol.GetMute(out muted);
-                        a.Muted = muted;
-                        a.Active = state == 1;
-                        list.Add(a);
-                    }
-                    catch { }
-                    finally { Marshal.ReleaseComObject(ctlObj); }
-                }
-            }
-            finally
-            {
-                if (sessions != null) Marshal.ReleaseComObject(sessions);
-                if (mgrObj != null) Marshal.ReleaseComObject(mgrObj);
-                Marshal.ReleaseComObject(dev);
-            }
-            return list;
-        }
-
         private static void Check(int hr)
         {
             if (hr != 0) Marshal.ThrowExceptionForHR(hr);
@@ -308,56 +239,6 @@ namespace AudioSwitch
             [PreserveSig] int GetValue(ref PropertyKey key, out PropVariant value);
             [PreserveSig] int SetValue(ref PropertyKey key, ref PropVariant value);
             [PreserveSig] int Commit();
-        }
-
-        [ComImport, Guid("77AA99A0-1BD6-484F-8BC7-2C654C9A9B6F"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-        private interface IAudioSessionManager2
-        {
-            [PreserveSig] int GetAudioSessionControl(IntPtr sessionGuid, int streamFlags, out IntPtr sessionControl);
-            [PreserveSig] int GetSimpleAudioVolume(IntPtr sessionGuid, int streamFlags, out IntPtr audioVolume);
-            [PreserveSig] int GetSessionEnumerator(out IAudioSessionEnumerator sessionEnum);
-            [PreserveSig] int RegisterSessionNotification(IntPtr notification);
-            [PreserveSig] int UnregisterSessionNotification(IntPtr notification);
-            [PreserveSig] int RegisterDuckNotification(IntPtr sessionId, IntPtr notification);
-            [PreserveSig] int UnregisterDuckNotification(IntPtr notification);
-        }
-
-        [ComImport, Guid("E2F5BB11-0570-40CA-ACDD-3AA01277DEE8"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-        private interface IAudioSessionEnumerator
-        {
-            [PreserveSig] int GetCount(out int count);
-            [PreserveSig] int GetSession(int index, [MarshalAs(UnmanagedType.IUnknown)] out object session);
-        }
-
-        [ComImport, Guid("BFB7FF88-7239-4FC9-8FA2-07C950BE9C6D"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-        private interface IAudioSessionControl2
-        {
-            // IAudioSessionControl
-            [PreserveSig] int GetState(out int state);
-            [PreserveSig] int GetDisplayName(out IntPtr name);
-            [PreserveSig] int SetDisplayName(IntPtr name, IntPtr eventContext);
-            [PreserveSig] int GetIconPath(out IntPtr path);
-            [PreserveSig] int SetIconPath(IntPtr path, IntPtr eventContext);
-            [PreserveSig] int GetGroupingParam(out Guid groupingParam);
-            [PreserveSig] int SetGroupingParam(IntPtr groupingParam, IntPtr eventContext);
-            [PreserveSig] int RegisterAudioSessionNotification(IntPtr client);
-            [PreserveSig] int UnregisterAudioSessionNotification(IntPtr client);
-            // IAudioSessionControl2
-            [PreserveSig] int GetSessionIdentifier(out IntPtr id);
-            [PreserveSig] int GetSessionInstanceIdentifier(out IntPtr id);
-            [PreserveSig] int GetProcessId(out uint pid);
-            /// <summary>0 (S_OK) = Systemklänge, 1 (S_FALSE) = normales Programm</summary>
-            [PreserveSig] int IsSystemSoundsSession();
-            [PreserveSig] int SetDuckingPreference([MarshalAs(UnmanagedType.Bool)] bool optOut);
-        }
-
-        [ComImport, Guid("87CE5498-68D6-44E5-9215-6F5A3F1F0D0F"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-        private interface ISimpleAudioVolume
-        {
-            [PreserveSig] int SetMasterVolume(float level, IntPtr eventContext);
-            [PreserveSig] int GetMasterVolume(out float level);
-            [PreserveSig] int SetMute([MarshalAs(UnmanagedType.Bool)] bool mute, IntPtr eventContext);
-            [PreserveSig] int GetMute([MarshalAs(UnmanagedType.Bool)] out bool mute);
         }
 
         [ComImport, Guid("870AF99C-171D-4F9E-AF0D-E63DF40C2BC9")]
