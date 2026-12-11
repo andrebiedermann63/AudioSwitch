@@ -5,13 +5,18 @@
 <p align="center"><b>Switch your audio output with a hotkey – with its own equalizer for every device.</b><br>
 <b>Audioausgabe per Tastenkombination wechseln – mit eigenem Equalizer für jedes Gerät.</b></p>
 
-[English](#english) · [Deutsch](#deutsch) · [Install / Installation](#install--installation) · [License / Lizenz](#license--lizenz) · [Download (Releases)](https://github.com/andrebiedermann63/AudioSwitch/releases)
+<p align="center"><a href="https://www.youtube.com/watch?v=2sIMjVIqtJ8"><img src="https://img.youtube.com/vi/2sIMjVIqtJ8/hqdefault.jpg" width="480" alt="AudioSwitch video on YouTube"></a><br>
+▶️ <a href="https://www.youtube.com/watch?v=2sIMjVIqtJ8">Video on YouTube (1 min)</a> · <a href="https://www.youtube.com/watch?v=2sIMjVIqtJ8">Video auf YouTube (1 Min.)</a></p>
+
+[English](#english) · [Deutsch](#deutsch) · [Install / Installation](#install--installation) · [License / Lizenz](#license--lizenz) · [▶️ Video](https://www.youtube.com/watch?v=2sIMjVIqtJ8) · [Download (Releases)](https://github.com/andrebiedermann63/AudioSwitch/releases)
 
 ---
 
 ## English
 
 AudioSwitch is a small tray tool for Windows 11. One hotkey per device, e.g. **Ctrl+Alt+K** for headphones and **Ctrl+Alt+L** for speakers, makes that device the Windows default output. Every device keeps its own equalizer: the sound is shaped by the free **Equalizer APO**, and AudioSwitch tells it which EQ belongs to which device. After switching, the right EQ is active automatically – there is no virtual sound device in between that could get in the way.
+
+▶️ **See it in action:** [1-minute video on YouTube](https://www.youtube.com/watch?v=2sIMjVIqtJ8)
 
 ### Features
 
@@ -41,6 +46,8 @@ Details: [INSTALL-EN.md](INSTALL-EN.md) · Version history: [CHANGELOG-EN.md](CH
 ## Deutsch
 
 AudioSwitch ist ein kleines Tray-Programm für Windows 11. Eine Tastenkombination pro Gerät, z. B. **Strg+Alt+K** für die Kopfhörer und **Strg+Alt+L** für die Lautsprecher, macht dieses Gerät zum Windows-Standardgerät. Jedes Gerät behält seinen eigenen Equalizer: Den Klang macht das kostenlose **Equalizer APO**, und AudioSwitch sagt ihm, welcher EQ zu welchem Gerät gehört. Nach dem Umschalten ist automatisch der richtige EQ aktiv – ohne virtuelles Soundgerät dazwischen, das sich in die Quere kommen könnte.
+
+▶️ **So sieht es aus:** [1-Minuten-Video auf YouTube](https://www.youtube.com/watch?v=2sIMjVIqtJ8)
 
 ### Funktionen
 

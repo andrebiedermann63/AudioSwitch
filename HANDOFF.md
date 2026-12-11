@@ -10,6 +10,8 @@ Ein kleines Tray-Programm für Windows 10/11. Es wechselt das Audio-Ausgabegerä
 
 Entstehung: Der Benutzer hatte FxSound (virtuelles Gerät, muss Standardgerät sein) zusammen mit SoundSwitch (stellt das Standardgerät um) – das hat sich gegenseitig gestört. AudioSwitch ersetzt beide: kein virtuelles Gerät, der EQ hängt fest am echten Gerät.
 
+Vorstellungsvideo (YouTube, DE/EN-Beschreibung, 65 s): https://www.youtube.com/watch?v=2sIMjVIqtJ8 – im README oben verlinkt.
+
 ## 2. Funktionsumfang (alles umgesetzt)
 
 **Umschalten**
